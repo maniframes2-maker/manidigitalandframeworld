@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aureline Frames — Custom Photo & Art Framing</title>
+<meta name="description" content="Aureline Frames is a custom photo framing studio. Hand-mitred moulding, archival mats, and conservation framing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,450;9..144,600&family=Work+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="grain"></div>
+
+<header class="site-header" id="top">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="30" height="30">
+          <rect x="3" y="3" width="34" height="34" fill="none" stroke="currentColor" stroke-width="3"/>
+          <path d="M3 3 L11 11 M37 3 L29 11 M3 37 L11 29 M37 37 L29 29" stroke="currentColor" stroke-width="2"/>
+        </svg>
+      </span>
+      <span class="brand-name">Aureline&nbsp;Frames</span>
+    </a>
+
+    <nav class="main-nav" id="mainNav">
+      <a href="#about">About</a>
+      <a href="#design-tool">Design Yours</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <a class="btn btn-gold header-cta" href="#contact">Get a Quote</a>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero wrap">
+    <div class="hero-copy">
+      <p class="eyebrow">Custom Framing Studio — Est. Salem</p>
+      <h1>Every photograph<br>deserves its edge.</h1>
+      <p class="hero-sub">We hand-mitre solid-wood moulding around your photographs, prints, and keepsakes —
+        cut, joined, and gilded on-site, then fit with archival mats and UV-filtering glass built to outlast the memory itself.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-gold">Book a Framing Consult</a>
+        <a href="#design-tool" class="btn btn-line">Design Your Frame ↓</a>
+      </div>
+      <dl class="hero-stats">
+        <div><dt>14</dt><dd>years mitring corners</dd></div>
+        <div><dt>60+</dt><dd>moulding profiles in stock</dd></div>
+        <div><dt>2–3 wk</dt><dd>average turnaround</dd></div>
+      </dl>
+    </div>
+
+    <div class="hero-visual" aria-hidden="true">
+      <div class="hero-frame-photo">
+        <canvas id="heroCanvas" width="520" height="620"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about wrap" id="about">
+    <div class="about-visual">
+      <svg id="miterSvg" viewBox="0 0 320 320" class="miter-diagram" aria-hidden="true">
+        <!-- horizontal arm -->
+        <g class="miter-arm miter-arm-h">
+          <polygon points="60,150 320,150 320,190 100,190" />
+        </g>
+        <!-- vertical arm -->
+        <g class="miter-arm miter-arm-v">
+          <polygon points="150,60 190,100 190,320 150,320" />
+        </g>
+        <line x1="150" y1="150" x2="0" y2="0" class="miter-guide" />
+        <circle cx="150" cy="150" r="4" class="miter-pin" />
+      </svg>
+      <p class="miter-caption">A 45° mitre joint — cut twice, glued once, pinned for a lifetime.</p>
+    </div>
+
+    <div class="about-copy">
+      <p class="eyebrow">Our Craft</p>
+      <h2>Framed by hand, not by catalog.</h2>
+      <p>Aureline Frames opened as a single work-bench and a chop saw. Today the bench is bigger, but the method
+        hasn't changed: every corner is still cut, joined, and gilded by a person who will hand you the finished
+        piece and tell you exactly why it's built the way it is.</p>
+      <p>We keep raw moulding, gold leaf, and museum glass on hand so a consult can become a finished frame
+        without three separate trips across town. What you bring us is irreplaceable — a photograph, a jersey,
+        a first drawing. What we build around it is meant to protect it for the next fifty years, not the next five.</p>
+      <ul class="about-points">
+        <li><span>01</span> Solid wood moulding, mitred and corner-locked in house</li>
+        <li><span>02</span> Acid-free, archival mats and mounting — nothing touches your piece that will yellow it</li>
+        <li><span>03</span> UV-filtering and museum glass options for anything that lives in direct light</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- DESIGN TOOL -->
+  <section class="design-tool wrap" id="design-tool">
+    <div class="section-head">
+      <p class="eyebrow">Try It</p>
+      <h2>Design your frame</h2>
+      <p class="section-sub">Pick a moulding, a mat, and see how your piece sits before you ever walk in.
+        This is a preview, not a proof — final grain and gold tone vary by piece.</p>
+    </div>
+
+    <div class="tool-grid">
+      <div class="tool-preview">
+        <canvas id="designCanvas" width="480" height="480"></canvas>
+      </div>
+
+      <div class="tool-controls">
+        <fieldset>
+          <legend>Moulding</legend>
+          <div class="swatch-row" id="mouldingSwatches">
+            <button class="swatch" data-color="#B8935A" data-name="Gold Leaf" style="--sw:#B8935A" aria-pressed="true"></button>
+            <button class="swatch" data-color="#3B2A1A" data-name="Espresso Walnut" style="--sw:#3B2A1A"></button>
+            <button class="swatch" data-color="#1C1B19" data-name="Matte Black" style="--sw:#1C1B19"></button>
+            <button class="swatch" data-color="#F3EFE6" data-name="Warm White" style="--sw:#F3EFE6"></button>
+          </div>
+          <p class="swatch-label" id="mouldingLabel">Gold Leaf</p>
+        </fieldset>
+
+        <fieldset>
+          <label for="widthRange">Moulding width</label>
+          <input type="range" id="widthRange" min="14" max="46" value="26">
+        </fieldset>
+
+        <fieldset>
+          <legend>Mat</legend>
+          <div class="swatch-row" id="matSwatches">
+            <button class="swatch" data-color="none" data-name="No Mat" style="--sw:#0000;--outline:1" aria-pressed="false"></button>
+            <button class="swatch" data-color="#F7F3EA" data-name="Ivory" style="--sw:#F7F3EA" aria-pressed="true"></button>
+            <button class="swatch" data-color="#CBC6BB" data-name="Soft Grey" style="--sw:#CBC6BB"></button>
+            <button class="swatch" data-color="#161513" data-name="Black Core" style="--sw:#161513"></button>
+          </div>
+          <p class="swatch-label" id="matLabel">Ivory</p>
+        </fieldset>
+
+        <fieldset>
+          <label for="matRange">Mat width</label>
+          <input type="range" id="matRange" min="0" max="60" value="34">
+        </fieldset>
+
+        <a href="#contact" class="btn btn-gold tool-cta">Bring this spec to a consult</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services wrap" id="services">
+    <div class="section-head">
+      <p class="eyebrow">Services</p>
+      <h2>What we build</h2>
+    </div>
+
+    <div class="service-grid">
+
+      <article class="service-card">
+        <span class="corner corner-tl"></span><span class="corner corner-br"></span>
+        <h3>Custom Framing</h3>
+        <p>Photographs, prints, and diplomas — measured, mounted, and mitred to size with your choice of moulding, mat, and glazing.</p>
+        <p class="price">From $85</p>
+      </article>
+
+      <article class="service-card">
+        <span class="corner corner-tl"></span><span class="corner corner-br"></span>
+        <h3>Canvas & Gallery Wrap</h3>
+        <p>Stretching and floater-framing for canvas prints and paintings, with square, gallery-true corners.</p>
+        <p class="price">From $95</p>
+      </article>
+
+      <article class="service-card">
+        <span class="corner corner-tl"></span><span class="corner corner-br"></span>
+        <h3>Shadow Boxes & Memorabilia</h3>
+        <p>Depth-mounted framing for jerseys, medals, tickets, and keepsakes that need room, not just glass.</p>
+        <p class="price">From $140</p>
+      </article>
+
+      <article class="service-card">
+        <span class="corner corner-tl"></span><span class="corner corner-br"></span>
+        <h3>Conservation & Restoration</h3>
+        <p>Re-matting, re-backing, and archival re-housing for pieces that were framed before anyone thought about acid-free.</p>
+        <p class="price">From $60</p>
+      </article>
+
+      <article class="service-card">
+        <span class="corner corner-tl"></span><span class="corner corner-br"></span>
+        <h3>Corporate & Bulk Orders</h3>
+        <p>Matched framing across a set — awards walls, office galleries, or a run of identical prints for a launch.</p>
+        <p class="price">Quoted per set</p>
+      </article>
+
+      <article class="service-card">
+        <span class="corner corner-tl"></span><span class="corner corner-br"></span>
+        <h3>Gold Leaf & Repair</h3>
+        <p>Re-gilding worn corners and touching up gesso on existing frames — new or inherited.</p>
+        <p class="price">From $45</p>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact wrap" id="contact">
+    <div class="contact-info">
+      <p class="eyebrow">Visit or Ask</p>
+      <h2>Bring us what matters.</h2>
+      <p>Drop by with the piece, or send a photo of it and we'll quote before you make the trip.</p>
+
+      <ul class="info-list">
+        <li><strong>Studio</strong><span>14 Cannery Row, Salem</span></li>
+        <li><strong>Hours</strong><span>Tue–Sat, 10am – 6pm</span></li>
+        <li><strong>Phone</strong><span>(555) 014-3320</span></li>
+        <li><strong>Email</strong><span>hello@aurelineframes.com</span></li>
+      </ul>
+    </div>
+
+    <form class="contact-form" id="contactForm" novalidate>
+      <div class="form-row">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" required>
+      </div>
+      <div class="form-row">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required>
+      </div>
+      <div class="form-row">
+        <label for="phone">Phone (optional)</label>
+        <input type="tel" id="phone" name="phone">
+      </div>
+      <div class="form-row">
+        <label for="message">What are you framing?</label>
+        <textarea id="message" name="message" rows="4" required></textarea>
+      </div>
+      <button type="submit" class="btn btn-gold" id="submitBtn">Send Inquiry</button>
+      <p class="form-status" id="formStatus" role="status"></p>
+    </form>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>© <span id="year"></span> Aureline Frames</span>
+    <span class="footer-note">Hand-mitred in Salem, Tamil Nadu</span>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
